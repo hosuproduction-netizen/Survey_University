@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blackmagic 워크플로우 특강: 촬영부터 후반작업까지  설문조사</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<!-- survey-config: {"title":"Blackmagic 워크플로우 특강: 촬영부터 후반작업까지 ","subtitle":"설문조사","description":"모든 문항은 선택형입니다. 솔직한 답변이 큰 도움이 됩니다.","notice":"설문 결과는 익명으로 처리되며, 교육 세미나 운영 개선에만 활용됩니다.","appsScriptUrl":"https://script.google.com/macros/s/AKfycbyqUPhX3H_2BF7wd6zQ2jEUEtshcWej8Q9VYegB53evYRimK4sX6OajcZiOfBf7pkTk/exec","accentColor":"#f39200","bgColor":"#0c0c0d","questions":[{"id":1,"section":"일반","type":"single","fieldName":"학년","text":"현재 학년은 어떻게 되나요?","options":["1학년","2학년","3학년","4학년","졸업예정/ 기타"]},{"id":2,"section":"","type":"single","fieldName":"만족도","text":"이번 특강의 전체 만족도는 어땠나요?","options":["만족","보통","불만족"]},{"id":3,"section":"","type":"single","fieldName":"난이도","text":"전체 강의 난이도는 어땠나요?","options":["너무 쉬웠다","적당했다","조금 어려웠다","많이 어려웠다","기타"]},{"id":4,"section":"","type":"single","fieldName":"도움되었던파트","text":"가장 도움이 되었던 파트는 무엇인가요?","options":["블랙매직 카메라 체험 시간","다빈치 리졸브 교육","기타"]},{"id":11,"section":"촬영교육","type":"single","fieldName":"카메라실사용여부","text":"블랙매직디자인 카메라를 사용해보고 싶은 생각이 생겼나요?","options":["네","아니오","잘 모르겠다"]},{"id":12,"section":"","type":"multi","fieldName":"촬영추가실습","text":"추가적인 촬영 교육을 한다면 어떤 실습들을 진행해보고 싶나요?(복수선택)","options":["카메라 기본 조작 실습","인터뷰 촬영 실습","Blackmagic RAW / Log 촬영 후 색보정 실습","촬영본 백업 / 프록시 / 데이터 관리 실습","촬영부터 후반까지 전체 워크플로우 실습","기타"]},{"id":10,"section":"후반작업","type":"single","fieldName":"다빈치 활용여부","text":"DaVinci Resolve를 앞으로 사용해보고 싶은 생각이 생겼나요?","options":["네","아니오","잘 모르겠다"]},{"id":8,"section":"","type":"multi","fieldName":"원하는교육주제","text":"다음에 추가 교육이 열린다면 참여하고 싶은 다빈치 리졸브 교육 주제는 무엇인가요? (복수선택)","options":["DaVinci Resolve 편집 심화","컬러 그레이딩 심화","Fusion 기초 VFX","유튜브 / SNS 영상 제작","기타"]},{"id":13,"section":"마지막질문","type":"text","fieldName":"의견","text":"마지막으로 남기고 싶은 의견이 있다면 자유롭게 적어주세요.","options":["선택지 1","선택지 2","선택지 3"]}]} -->
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--bg:#0c0c0d;--surface:#141416;--surface2:#1c1c1f;--border:rgba(255,255,255,0.1);--text:#f5f4f2;--text2:#d8d7d5;--text3:#999897;--accent:#f39200;--accent-dim:#f392001a;--accent-hover:#f3920080;--accent-border:#f392004d;--accent-border-light:#f3920026;}
+body{font-family:'Noto Sans KR',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;padding:60px 24px;display:flex;justify-content:center;}
+.wrap{width:100%;max-width:680px;}
+.form-header{margin-bottom:32px;}
+.badge{display:inline-block;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:600;padding:5px 10px;border:1px solid var(--accent-border);border-radius:2px;background:var(--accent-dim);margin-bottom:16px;}
+.form-header h1{font-size:26px;font-weight:700;margin-bottom:8px;}
+.form-header p{font-size:15px;color:var(--text2);line-height:1.6;}
+.notice{padding:14px 18px;background:var(--accent-dim);border:1px solid var(--accent-border-light);border-radius:3px;font-size:14px;color:var(--text2);line-height:1.6;margin-bottom:28px;}
+.progress-wrap{margin-bottom:28px;}
+.progress-label{font-size:13px;color:var(--text2);display:flex;justify-content:space-between;margin-bottom:8px;}
+.progress-bar{height:3px;background:var(--surface2);border-radius:2px;}
+.progress-fill{height:100%;background:var(--accent);border-radius:2px;width:0%;transition:width .3s;}
+.q-card{background:var(--surface2);border:1px solid var(--border);border-radius:4px;padding:22px 24px;margin-bottom:12px;}
+.q-num{font-size:11px;letter-spacing:2px;color:var(--accent);font-weight:600;margin-bottom:8px;}
+.q-text{font-size:15px;font-weight:500;color:var(--text);line-height:1.5;margin-bottom:16px;}
+.options{display:flex;flex-direction:column;gap:8px;}
+.opt{padding:13px 16px;border-radius:3px;border:1.5px solid var(--border);background:var(--surface);font-size:15px;color:var(--text2);cursor:pointer;display:flex;align-items:center;gap:12px;transition:border-color .15s,background .15s,color .15s;user-select:none;}
+.opt .dot{width:18px;height:18px;border-radius:50%;flex-shrink:0;border:1.5px solid rgba(255,255,255,0.2);transition:border-color .15s,background .15s;}
+.opt:hover{border-color:var(--accent-hover);color:var(--text);}
+.opt.on{border-color:var(--accent);background:var(--accent-dim);color:var(--text);}
+.opt.on .dot{border-color:var(--accent);background:var(--accent);}
+.opts-row{display:flex;flex-wrap:wrap;gap:8px;}
+.opt-chip{padding:10px 16px;border-radius:3px;border:1.5px solid var(--border);background:var(--surface);font-size:14px;color:var(--text2);cursor:pointer;transition:border-color .15s,background .15s,color .15s;user-select:none;}
+.opt-chip:hover{border-color:var(--accent-hover);color:var(--text);}
+.opt-chip.on{border-color:var(--accent);background:var(--accent-dim);color:var(--accent);}
+.yn-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.opt-yn{padding:13px 16px;border-radius:3px;text-align:center;border:1.5px solid var(--border);background:var(--surface);font-size:14px;color:var(--text2);cursor:pointer;transition:border-color .15s,background .15s,color .15s;user-select:none;}
+.opt-yn:hover{border-color:var(--accent-hover);color:var(--text);}
+.opt-yn.on{border-color:var(--accent);background:var(--accent-dim);color:var(--accent);}
+.etc-input{width:100%;margin-top:8px;padding:12px 14px;background:var(--surface);border:1.5px solid var(--accent-hover);border-radius:3px;color:var(--text);font-family:'Noto Sans KR',sans-serif;font-size:14px;outline:none;transition:border-color .15s;}
+.etc-input::placeholder{color:var(--text3);}
+.etc-input:focus{border-color:var(--accent);}
+.q-textarea{width:100%;min-height:100px;background:var(--surface);border:1.5px solid var(--border);border-radius:3px;color:var(--text);font-family:'Noto Sans KR',sans-serif;font-size:15px;padding:14px 16px;resize:vertical;outline:none;transition:border-color .15s;line-height:1.6;}
+.q-textarea::placeholder{color:var(--text3);}
+.q-textarea:focus{border-color:var(--accent-hover);}
+.submit-wrap{margin-top:28px;}
+.submit-btn{width:100%;padding:17px;background:var(--accent);color:#0c0c0d;border:none;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer;border-radius:3px;letter-spacing:.5px;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity .2s;}
+.submit-btn:hover{opacity:.88;}
+.submit-btn.off{opacity:.3;cursor:not-allowed;pointer-events:none;}
+.submit-note{font-size:13px;color:var(--text3);text-align:center;margin-top:10px;}
+.success{display:none;text-align:center;padding:80px 24px;}
+.success.show{display:block;}
+.success-icon{width:60px;height:60px;background:var(--accent-dim);border:1px solid var(--accent-border-light);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:24px;}
+.success h2{font-size:22px;font-weight:700;margin-bottom:10px;}
+.success p{font-size:15px;color:var(--text2);line-height:1.8;}
+@media(max-width:480px){body{padding:32px 16px;}.yn-row{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div id="survey">
+  <div class="form-header">
+    <div class="badge">Blackmagic 워크플로우 특강: 촬영부터 후반작업까지 </div>
+    <h1>설문조사</h1>
+    <p>모든 문항은 선택형입니다. 솔직한 답변이 큰 도움이 됩니다.</p>
+  </div>
+  <div class="notice">설문 결과는 익명으로 처리되며, 교육 세미나 운영 개선에만 활용됩니다.</div>
+  <div class="progress-wrap">
+    <div class="progress-label"><span>응답 진행도</span><span id="prog-text">0 / 8 완료</span></div>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+  </div>
+  <div style="font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#f39200;font-weight:600;margin:28px 0 14px;padding-bottom:10px;border-bottom:1px solid #f3920026">일반</div><div class="q-card"><div class="q-num">Q 01</div><div class="q-text">현재 학년은 어떻게 되나요?</div><div class="options" id="q1"><div class="opt" data-v="1학년"><span class="dot"></span>1학년</div><div class="opt" data-v="2학년"><span class="dot"></span>2학년</div><div class="opt" data-v="3학년"><span class="dot"></span>3학년</div><div class="opt" data-v="4학년"><span class="dot"></span>4학년</div><div class="opt" data-v="졸업예정/ 기타"><span class="dot"></span>졸업예정/ 기타</div></div></div>
+<div class="q-card"><div class="q-num">Q 02</div><div class="q-text">이번 특강의 전체 만족도는 어땠나요?</div><div class="options" id="q2"><div class="opt" data-v="만족"><span class="dot"></span>만족</div><div class="opt" data-v="보통"><span class="dot"></span>보통</div><div class="opt" data-v="불만족"><span class="dot"></span>불만족</div></div></div>
+<div class="q-card"><div class="q-num">Q 03</div><div class="q-text">전체 강의 난이도는 어땠나요?</div><div class="options" id="q3"><div class="opt" data-v="너무 쉬웠다"><span class="dot"></span>너무 쉬웠다</div><div class="opt" data-v="적당했다"><span class="dot"></span>적당했다</div><div class="opt" data-v="조금 어려웠다"><span class="dot"></span>조금 어려웠다</div><div class="opt" data-v="많이 어려웠다"><span class="dot"></span>많이 어려웠다</div><div class="opt" data-v="기타"><span class="dot"></span>기타</div></div><input type="text" class="etc-input" id="q3-etc" placeholder="내용을 입력해 주세요" style="display:none;"></div>
+<div class="q-card"><div class="q-num">Q 04</div><div class="q-text">가장 도움이 되었던 파트는 무엇인가요?</div><div class="options" id="q4"><div class="opt" data-v="블랙매직 카메라 체험 시간"><span class="dot"></span>블랙매직 카메라 체험 시간</div><div class="opt" data-v="다빈치 리졸브 교육"><span class="dot"></span>다빈치 리졸브 교육</div><div class="opt" data-v="기타"><span class="dot"></span>기타</div></div><input type="text" class="etc-input" id="q4-etc" placeholder="내용을 입력해 주세요" style="display:none;"></div>
+<div style="font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#f39200;font-weight:600;margin:28px 0 14px;padding-bottom:10px;border-bottom:1px solid #f3920026">촬영교육</div><div class="q-card"><div class="q-num">Q 05</div><div class="q-text">블랙매직디자인 카메라를 사용해보고 싶은 생각이 생겼나요?</div><div class="options" id="q11"><div class="opt" data-v="네"><span class="dot"></span>네</div><div class="opt" data-v="아니오"><span class="dot"></span>아니오</div><div class="opt" data-v="잘 모르겠다"><span class="dot"></span>잘 모르겠다</div></div></div>
+<div class="q-card"><div class="q-num">Q 06</div><div class="q-text">추가적인 촬영 교육을 한다면 어떤 실습들을 진행해보고 싶나요?(복수선택)</div><div class="opts-row" id="q12"><div class="opt-chip" data-v="카메라 기본 조작 실습">카메라 기본 조작 실습</div><div class="opt-chip" data-v="인터뷰 촬영 실습">인터뷰 촬영 실습</div><div class="opt-chip" data-v="Blackmagic RAW / Log 촬영 후 색보정 실습">Blackmagic RAW / Log 촬영 후 색보정 실습</div><div class="opt-chip" data-v="촬영본 백업 / 프록시 / 데이터 관리 실습">촬영본 백업 / 프록시 / 데이터 관리 실습</div><div class="opt-chip" data-v="촬영부터 후반까지 전체 워크플로우 실습">촬영부터 후반까지 전체 워크플로우 실습</div><div class="opt-chip" data-v="기타">기타</div></div><input type="text" class="etc-input" id="q12-etc" placeholder="내용을 입력해 주세요" style="display:none;"></div>
+<div style="font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#f39200;font-weight:600;margin:28px 0 14px;padding-bottom:10px;border-bottom:1px solid #f3920026">후반작업</div><div class="q-card"><div class="q-num">Q 07</div><div class="q-text">DaVinci Resolve를 앞으로 사용해보고 싶은 생각이 생겼나요?</div><div class="options" id="q10"><div class="opt" data-v="네"><span class="dot"></span>네</div><div class="opt" data-v="아니오"><span class="dot"></span>아니오</div><div class="opt" data-v="잘 모르겠다"><span class="dot"></span>잘 모르겠다</div></div></div>
+<div class="q-card"><div class="q-num">Q 08</div><div class="q-text">다음에 추가 교육이 열린다면 참여하고 싶은 다빈치 리졸브 교육 주제는 무엇인가요? (복수선택)</div><div class="opts-row" id="q8"><div class="opt-chip" data-v="DaVinci Resolve 편집 심화">DaVinci Resolve 편집 심화</div><div class="opt-chip" data-v="컬러 그레이딩 심화">컬러 그레이딩 심화</div><div class="opt-chip" data-v="Fusion 기초 VFX">Fusion 기초 VFX</div><div class="opt-chip" data-v="유튜브 / SNS 영상 제작">유튜브 / SNS 영상 제작</div><div class="opt-chip" data-v="기타">기타</div></div><input type="text" class="etc-input" id="q8-etc" placeholder="내용을 입력해 주세요" style="display:none;"></div>
+<div style="font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#f39200;font-weight:600;margin:28px 0 14px;padding-bottom:10px;border-bottom:1px solid #f3920026">마지막질문</div><div class="q-card"><div class="q-num">Q 09<span style="font-size:10px;color:#999897;font-weight:400;letter-spacing:0;text-transform:none;margin-left:6px;">선택</span></div><div class="q-text">마지막으로 남기고 싶은 의견이 있다면 자유롭게 적어주세요.</div><textarea class="q-textarea" id="q13" placeholder="자유롭게 작성해 주세요..."></textarea></div>
+  <div class="submit-wrap">
+    <button class="submit-btn off" id="submit-btn"><span>설문 제출하기</span><span>→</span></button>
+    <p class="submit-note" id="submit-note">필수 문항(Q1 기준 선택형 8개)을 완료하시면 제출 버튼이 활성화됩니다.</p>
+  </div>
+</div>
+<div class="success" id="success">
+  <div class="success-icon">✓</div>
+  <h2>설문이 제출되었습니다</h2>
+  <p>소중한 의견 감사합니다.<br>더 좋은 세미나로 찾아뵙겠습니다.<br><br><span style="color:var(--accent);font-weight:600;">하이픽셀플러스</span> 드림</p>
+</div>
+</div>
+<script>
+var ans = { "q1":null,"q2":null,"q3":null,"q4":null,"q11":null,"q12":[],"q10":null,"q8":[],"q13":null };
+
+  document.getElementById('q1') && document.getElementById('q1').querySelectorAll('.opt,.opt-yn').forEach(function(el){
+    el.onclick=function(){
+      document.getElementById('q1').querySelectorAll('.opt,.opt-yn').forEach(function(o){o.classList.remove('on');});
+      el.classList.add('on');
+      var v = el.getAttribute('data-v');
+      ans["q1"]=v;
+      update();
+    };
+  });
+  document.getElementById('q2') && document.getElementById('q2').querySelectorAll('.opt,.opt-yn').forEach(function(el){
+    el.onclick=function(){
+      document.getElementById('q2').querySelectorAll('.opt,.opt-yn').forEach(function(o){o.classList.remove('on');});
+      el.classList.add('on');
+      var v = el.getAttribute('data-v');
+      ans["q2"]=v;
+      update();
+    };
+  });
+  document.getElementById('q3') && document.getElementById('q3').querySelectorAll('.opt,.opt-yn').forEach(function(el){
+    el.onclick=function(){
+      document.getElementById('q3').querySelectorAll('.opt,.opt-yn').forEach(function(o){o.classList.remove('on');});
+      el.classList.add('on');
+      var v = el.getAttribute('data-v');
+      ans["q3"]=v;
+      var etcInput = document.getElementById('q3-etc');
+      if (etcInput) { etcInput.style.display = (v === '기타') ? 'block' : 'none'; if (v !== '기타') etcInput.value=''; }
+      update();
+    };
+  });
+  document.getElementById('q4') && document.getElementById('q4').querySelectorAll('.opt,.opt-yn').forEach(function(el){
+    el.onclick=function(){
+      document.getElementById('q4').querySelectorAll('.opt,.opt-yn').forEach(function(o){o.classList.remove('on');});
+      el.classList.add('on');
+      var v = el.getAttribute('data-v');
+      ans["q4"]=v;
+      var etcInput = document.getElementById('q4-etc');
+      if (etcInput) { etcInput.style.display = (v === '기타') ? 'block' : 'none'; if (v !== '기타') etcInput.value=''; }
+      update();
+    };
+  });
+  document.getElementById('q11') && document.getElementById('q11').querySelectorAll('.opt,.opt-yn').forEach(function(el){
+    el.onclick=function(){
+      document.getElementById('q11').querySelectorAll('.opt,.opt-yn').forEach(function(o){o.classList.remove('on');});
+      el.classList.add('on');
+      var v = el.getAttribute('data-v');
+      ans["q11"]=v;
+      update();
+    };
+  });
+  document.getElementById('q10') && document.getElementById('q10').querySelectorAll('.opt,.opt-yn').forEach(function(el){
+    el.onclick=function(){
+      document.getElementById('q10').querySelectorAll('.opt,.opt-yn').forEach(function(o){o.classList.remove('on');});
+      el.classList.add('on');
+      var v = el.getAttribute('data-v');
+      ans["q10"]=v;
+      update();
+    };
+  });
+
+  document.getElementById('q12') && document.getElementById('q12').querySelectorAll('.opt-chip').forEach(function(el){
+    el.onclick=function(){
+      el.classList.toggle('on');
+      var v=el.getAttribute('data-v');
+      if(el.classList.contains('on')){ ans["q12"].push(v); }
+      else { ans["q12"]=ans["q12"].filter(function(x){return x!==v;}); }
+      
+      var etcInput12 = document.getElementById('q12-etc');
+      if (etcInput12) { etcInput12.style.display = ans["q12"].indexOf('기타')!==-1 ? 'block' : 'none'; if (ans["q12"].indexOf('기타')===-1) etcInput12.value=''; }
+      update();
+    };
+  });
+  document.getElementById('q8') && document.getElementById('q8').querySelectorAll('.opt-chip').forEach(function(el){
+    el.onclick=function(){
+      el.classList.toggle('on');
+      var v=el.getAttribute('data-v');
+      if(el.classList.contains('on')){ ans["q8"].push(v); }
+      else { ans["q8"]=ans["q8"].filter(function(x){return x!==v;}); }
+      
+      var etcInput8 = document.getElementById('q8-etc');
+      if (etcInput8) { etcInput8.style.display = ans["q8"].indexOf('기타')!==-1 ? 'block' : 'none'; if (ans["q8"].indexOf('기타')===-1) etcInput8.value=''; }
+      update();
+    };
+  });
+document.getElementById('submit-btn').onclick = function() {
+  if (this.classList.contains('off')) return;
+  var payload = {
+    "학년": ans["q1"],
+    "만족도": ans["q2"],
+    "난이도": (ans["q3"]==='기타' ? (function(){ var e=document.getElementById('q3-etc'); return e && e.value.trim() ? '기타: '+e.value.trim() : '기타'; })() : ans["q3"]),
+    "도움되었던파트": (ans["q4"]==='기타' ? (function(){ var e=document.getElementById('q4-etc'); return e && e.value.trim() ? '기타: '+e.value.trim() : '기타'; })() : ans["q4"]),
+    "카메라실사용여부": ans["q11"],
+    "촬영추가실습": ans["q12"].map(function(v){ if(v==='기타'){ var e=document.getElementById('q12-etc'); return e && e.value.trim() ? '기타: '+e.value.trim() : '기타'; } return v; }).join(', '),
+    "다빈치 활용여부": ans["q10"],
+    "원하는교육주제": ans["q8"].map(function(v){ if(v==='기타'){ var e=document.getElementById('q8-etc'); return e && e.value.trim() ? '기타: '+e.value.trim() : '기타'; } return v; }).join(', '),
+    "의견": (document.getElementById('q13') ? document.getElementById('q13').value.trim() : '')
+  };
+  console.log('제출:', payload);
+  fetch("https://script.google.com/macros/s/AKfycbyqUPhX3H_2BF7wd6zQ2jEUEtshcWej8Q9VYegB53evYRimK4sX6OajcZiOfBf7pkTk/exec",{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain"},body:JSON.stringify(payload)});
+  document.getElementById('survey').style.display = 'none';
+  document.getElementById('success').classList.add('show');
+};
+function update() {
+  var done = 0;
+  if(ans["q1"]) done++;
+  if(ans["q2"]) done++;
+  if(ans["q3"]) done++;
+  if(ans["q4"]) done++;
+  if(ans["q11"]) done++;
+  if(ans["q12"].length>0) done++;
+  if(ans["q10"]) done++;
+  if(ans["q8"].length>0) done++;
+  document.getElementById('prog-fill').style.width = (done / 8 * 100) + '%';
+  document.getElementById('prog-text').textContent = done + ' / 8 완료';
+  var btn = document.getElementById('submit-btn');
+  if (done >= 8) {
+    btn.classList.remove('off');
+    document.getElementById('submit-note').textContent = '모든 문항 완료! 제출해 주세요.';
+  } else {
+    btn.classList.add('off');
+  }
+}
+
+</script>
+</body>
+</html>
